@@ -51,8 +51,36 @@
 
         <div class="scientific-bar">
           <span>FUNZIONI SCIENTIFICHE</span>
-          <button type="button" class="power-button" data-insert="^" aria-label="Inserisci potenza con esponente intero">xʸ &nbsp; ^</button>
-          <span class="scientific-hint">Esponenti interi · ±1000</span>
+          <button type="button" class="angle-toggle" id="angle-toggle" aria-live="polite" title="Cambia unità degli angoli">DEG</button>
+          <span class="scientific-hint">Esponenti frazionari · n! fino a 3249 · radice indice ≤ 100</span>
+        </div>
+        <div class="sci-pad" aria-label="Funzioni scientifiche">
+          <button type="button" class="key key-sci" data-insert="sin(" aria-label="Seno">sin</button>
+          <button type="button" class="key key-sci" data-insert="cos(" aria-label="Coseno">cos</button>
+          <button type="button" class="key key-sci" data-insert="tan(" aria-label="Tangente">tan</button>
+          <button type="button" class="key key-sci" data-insert="ln(" aria-label="Logaritmo naturale">ln</button>
+          <button type="button" class="key key-sci" data-insert="log(" aria-label="Logaritmo in base 10">log</button>
+          <button type="button" class="key key-sci" data-insert="exp(" aria-label="Esponenziale e alla x">eˣ</button>
+          <button type="button" class="key key-sci" data-insert="abs(" aria-label="Valore assoluto">|x|</button>
+          <button type="button" class="key key-sci" data-insert="root(" aria-label="Radice n-esima: root(x, n)">ⁿ√</button>
+          <button type="button" class="key key-sci" data-insert="," aria-label="Virgola, separa gli argomenti">,</button>
+          <button type="button" class="key key-sci" data-insert="^" aria-label="Potenza">xʸ</button>
+          <button type="button" class="key key-sci" data-insert="pi" aria-label="Pi greco">π</button>
+          <button type="button" class="key key-sci" data-insert="e" aria-label="Numero di Nepero">e</button>
+          <button type="button" class="key key-sci" data-insert="!" aria-label="Fattoriale">n!</button>
+          <button type="button" class="key key-sci" data-insert="%" aria-label="Percentuale">%</button>
+          <button type="button" class="key key-sci" data-insert=" mod " aria-label="Resto della divisione">mod</button>
+        </div>
+        <div class="memory-bar" aria-label="Memoria e variabili">
+          <div class="memory-keys">
+            <button type="button" class="memory-key" data-action="memory-clear" aria-label="Azzera memoria">MC</button>
+            <button type="button" class="memory-key" data-action="memory-recall" aria-label="Richiama memoria">MR</button>
+            <button type="button" class="memory-key" data-action="memory-add" aria-label="Somma il risultato alla memoria">M+</button>
+            <button type="button" class="memory-key" data-action="memory-subtract" aria-label="Sottrai il risultato dalla memoria">M−</button>
+            <span id="memory-value" class="memory-value" title="Valore in memoria"></span>
+          </div>
+          <div class="var-chips" id="var-chips" aria-label="Ans e variabili"></div>
+          <p class="memory-hint">Definisci una variabile con <code>x = 5 * 2</code> · <code>Ans</code> è l’ultimo risultato.</p>
         </div>
         <div class="keypad" aria-label="Tastierino della calcolatrice">
           <button type="button" class="key key-utility" data-action="clear" aria-label="Cancella tutto">AC</button>
@@ -87,7 +115,7 @@
         </div>
         <div class="keypad-footer">
           <span><span class="keypad-footer-indicator"></span> CALCOLO LOCALE · OFFLINE</span>
-          <span>+ − × ÷ · POTENZE · RADICI</span>
+          <span>+ − × ÷ · SCIENTIFICA · MEMORIA</span>
         </div>
       </section>
 
