@@ -1,5 +1,5 @@
 /* Offline-first PWA. All code and data remain on the device. */
-const CACHE_NAME = 'nova-calculator-pwa-v1';
+const CACHE_NAME = 'nova-calculator-pwa-v2';
 const APP_FILES = [
   './', './index.html', './styles.css', './engine.mjs', './app.mjs',
   './manifest.webmanifest', './favicon.svg', './icon-192.png', './icon-512.png'

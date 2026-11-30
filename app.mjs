@@ -1,4 +1,4 @@
-import { calculate, CalculatorError, MAX_EXPRESSION_LENGTH } from './engine.mjs';
+import { calculate, CalculatorError, MAX_EXPRESSION_LENGTH, isValidVariableName } from './engine.mjs';
 
 // UI state lives here; mathematical operations live in engine.mjs.
 const $ = (id) => document.getElementById(id);
@@ -12,9 +12,16 @@ const historyCount = $('history-count');
 const clearHistoryButton = $('clear-history');
 const installButton = $('install-button');
 const offlineState = $('offline-state');
+const angleToggle = $('angle-toggle');
+const memoryValue = $('memory-value');
+const varChips = $('var-chips');
+const STATE_KEY = 'nova.calculator.state.v1';
+const MAX_VARIABLES = 30;
+const STORED_VALUE = /^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i;
 const HISTORY_KEY = 'nova.calculator.history.v1';
 const MAX_HISTORY = 80;
 let history = loadHistory();
+let state = loadState();
 let validResult = null;
 let evaluated = false;
 let timer = null;
@@ -44,6 +51,52 @@ function loadHistory() {
 function saveHistory() {
   try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); }
   catch { setStatus('Cronologia temporanea: il browser non consente il salvataggio.', 'error'); }
+}
+
+function loadState() {
+  const fresh = { angle: 'deg', memory: null, ans: null, vars: {} };
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
+    if (!parsed || typeof parsed !== 'object') return fresh;
+    const isValue = (v) => typeof v === 'string' && v.length <= 110 && STORED_VALUE.test(v);
+    if (parsed.angle === 'rad') fresh.angle = 'rad';
+    if (isValue(parsed.memory)) fresh.memory = parsed.memory;
+    if (isValue(parsed.ans)) fresh.ans = parsed.ans;
+    if (parsed.vars && typeof parsed.vars === 'object') {
+      for (const [name, value] of Object.entries(parsed.vars).slice(0, MAX_VARIABLES)) {
+        if (isValidVariableName(name) && isValue(value)) fresh.vars[name] = value;
+      }
+    }
+  } catch { /* ignore corrupted state */ }
+  return fresh;
+}
+function saveState() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
+  catch { setStatus('Memoria temporanea: il browser non consente il salvataggio.', 'error'); }
+}
+function engineEnv() {
+  return { angle: state.angle, ans: state.ans ?? undefined, vars: Object.assign(Object.create(null), state.vars) };
+}
+const wrapValue = (value) => (value.startsWith('-') ? `(${value})` : value);
+function renderState() {
+  angleToggle.textContent = state.angle === 'deg' ? 'DEG' : 'RAD';
+  angleToggle.setAttribute('aria-label', `Angoli in ${state.angle === 'deg' ? 'gradi' : 'radianti'}: tocca per cambiare`);
+  memoryValue.textContent = state.memory === null ? '' : `M = ${state.memory}`;
+  varChips.replaceChildren();
+  const entries = [];
+  if (state.ans !== null) entries.push(['Ans', state.ans]);
+  entries.push(...Object.entries(state.vars));
+  for (const [name, value] of entries) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'var-chip';
+    chip.dataset.insert = name;
+    chip.title = `Inserisci ${name}`;
+    const label = document.createElement('strong');
+    label.textContent = name;
+    chip.append(label, value);
+    varChips.append(chip);
+  }
 }
 
 function setStatus(message, kind = '') {
@@ -76,7 +129,7 @@ function preview() {
   evaluated = false;
   if (!expression.value.trim()) { resetDisplay(); return; }
   try {
-    showResult(calculate(expression.value));
+    showResult(calculate(expression.value, engineEnv()));
   } catch (error) {
     validResult = null;
     copyButton.disabled = true;
@@ -95,9 +148,17 @@ function schedulePreview() {
 function evaluate() {
   clearTimeout(timer);
   try {
-    const computation = calculate(expression.value);
+    const computation = calculate(expression.value, engineEnv());
+    if (computation.assigned && !(computation.assigned in state.vars)
+      && Object.keys(state.vars).length >= MAX_VARIABLES) {
+      throw new CalculatorError(`Hai raggiunto il limite di ${MAX_VARIABLES} variabili.`);
+    }
     showResult(computation, true);
     evaluated = true;
+    state.ans = computation.value;
+    if (computation.assigned) state.vars[computation.assigned] = computation.value;
+    saveState();
+    renderState();
     history.unshift({
       expression: expression.value.trim(), value: computation.value,
       approximate: computation.approximate, time: Date.now()
@@ -128,7 +189,7 @@ function setExpression(value, caret = value.length) {
 }
 function insert(text) {
   if (evaluated) {
-    if (/^[+*/^\-]$/.test(text) && validResult) {
+    if (/^(?:[+*/^\-!%]| mod )$/.test(text) && validResult) {
       setExpression(validResult.value);
     } else {
       setExpression('');
@@ -164,6 +225,32 @@ function performAction(action) {
       setExpression(base ? `-(${base})` : '-');
       break;
     }
+    case 'memory-clear':
+      state.memory = null;
+      saveState(); renderState();
+      setStatus('Memoria azzerata.', 'ok');
+      break;
+    case 'memory-recall':
+      if (state.memory === null) setStatus('La memoria è vuota.', 'error');
+      else insert(wrapValue(state.memory));
+      break;
+    case 'memory-add':
+    case 'memory-subtract': {
+      if (!validResult) { setStatus('Calcola prima un risultato valido da salvare in memoria.', 'error'); break; }
+      const sign = action === 'memory-add' ? '+' : '-';
+      try {
+        state.memory = calculate(`${wrapValue(state.memory ?? '0')}${sign}${wrapValue(validResult.value)}`).value;
+        saveState(); renderState();
+        setStatus(`Memoria aggiornata: ${state.memory}`, 'ok');
+      } catch (error) {
+        setStatus(error instanceof CalculatorError ? error.message : 'Impossibile aggiornare la memoria.', 'error');
+      }
+      break;
+    }
+    case 'angle-toggle':
+      state.angle = state.angle === 'deg' ? 'rad' : 'deg';
+      saveState(); renderState(); preview();
+      break;
     default: break;
   }
 }
@@ -245,7 +332,8 @@ function renderHistory() {
 $('nova-app').addEventListener('click', (event) => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.hasAttribute('data-insert')) insert(button.dataset.insert);
+  if (button === angleToggle) performAction('angle-toggle');
+  else if (button.hasAttribute('data-insert')) insert(button.dataset.insert);
   else if (button.dataset.action) performAction(button.dataset.action);
 });
 expression.addEventListener('input', () => {
@@ -301,4 +389,5 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 }
 
 renderHistory();
+renderState();
 resetDisplay();
