@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "NOVA Calculator",
+  "short_name": "NOVA",
+  "description": "Calcolatrice decimale a 40 cifre, con cronologia locale e funzionamento offline.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#0c1120",
+  "theme_color": "#0c1120",
+  "orientation": "any",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

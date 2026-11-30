@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1120">
+  <meta name="description" content="NOVA Calculator: calcolatrice decimale a 40 cifre, con cronologia e funzionamento offline.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NOVA">
+  <title>NOVA Calculator</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div class="app-shell" id="nova-app">
+    <header class="topbar">
+      <div class="branding">
+        <span class="brand-main">NOVA<span class="brand-dot">.</span></span>
+        <span class="brand-side">/ CALCULATOR</span>
+      </div>
+      <div class="header-badge"><span class="badge-dot" aria-hidden="true"></span> DECIMAL · 40 CIFRE</div>
+    </header>
+
+    <main class="layout">
+      <section class="calculator" aria-label="Calcolatrice">
+        <div class="display-card" id="display-card">
+          <div class="label-row">
+            <label class="eyebrow" for="expression">ESPRESSIONE</label>
+            <span class="shortcut-hint">INVIO PER CALCOLARE</span>
+          </div>
+          <input id="expression" class="expression-input" type="text" inputmode="text" maxlength="240"
+                 placeholder="0" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 aria-describedby="status-message">
+          <div class="display-divider" aria-hidden="true"></div>
+          <div class="label-row result-header">
+            <span class="eyebrow">RISULTATO</span>
+            <span id="approximate-marker" class="approx-marker" hidden>≈ APPROSSIMATO</span>
+          </div>
+          <div id="result" class="result" aria-live="polite" aria-atomic="true">0</div>
+          <div class="display-foot">
+            <p id="status-message" class="status-message" role="status">Pronta per il prossimo calcolo.</p>
+            <button type="button" class="copy-button" id="copy-current" disabled aria-label="Copia il risultato">COPIA ↗</button>
+          </div>
+        </div>
+
+        <div class="scientific-bar">
+          <span>FUNZIONI SCIENTIFICHE</span>
+          <button type="button" class="power-button" data-insert="^" aria-label="Inserisci potenza con esponente intero">xʸ &nbsp; ^</button>
+          <span class="scientific-hint">Esponenti interi · ±1000</span>
+        </div>
+        <div class="keypad" aria-label="Tastierino della calcolatrice">
+          <button type="button" class="key key-utility" data-action="clear" aria-label="Cancella tutto">AC</button>
+          <button type="button" class="key key-utility" data-action="delete" aria-label="Cancella un carattere">DEL</button>
+          <button type="button" class="key" data-insert="(" aria-label="Parentesi aperta">(</button>
+          <button type="button" class="key" data-insert=")" aria-label="Parentesi chiusa">)</button>
+          <button type="button" class="key key-operation" data-insert="/" aria-label="Diviso">÷</button>
+
+          <button type="button" class="key" data-insert="7">7</button>
+          <button type="button" class="key" data-insert="8">8</button>
+          <button type="button" class="key" data-insert="9">9</button>
+          <button type="button" class="key key-function" data-insert="sqrt(" aria-label="Radice quadrata">√</button>
+          <button type="button" class="key key-operation" data-insert="*" aria-label="Per">×</button>
+
+          <button type="button" class="key" data-insert="4">4</button>
+          <button type="button" class="key" data-insert="5">5</button>
+          <button type="button" class="key" data-insert="6">6</button>
+          <button type="button" class="key key-function" data-action="square" aria-label="Eleva al quadrato">x²</button>
+          <button type="button" class="key key-operation" data-insert="-" aria-label="Meno">−</button>
+
+          <button type="button" class="key" data-insert="1">1</button>
+          <button type="button" class="key" data-insert="2">2</button>
+          <button type="button" class="key" data-insert="3">3</button>
+          <button type="button" class="key key-function" data-action="reciprocal" aria-label="Uno diviso x">1/x</button>
+          <button type="button" class="key key-operation" data-insert="+" aria-label="Più">+</button>
+
+          <button type="button" class="key key-function" data-action="sign" aria-label="Cambia segno">±</button>
+          <button type="button" class="key" data-insert="0">0</button>
+          <button type="button" class="key" data-insert=".">.</button>
+          <button type="button" class="key key-function key-exp" data-insert="e" aria-label="Esponente scientifico">EXP</button>
+          <button type="button" class="key key-equals" data-action="evaluate" aria-label="Calcola">=</button>
+        </div>
+        <div class="keypad-footer">
+          <span><span class="keypad-footer-indicator"></span> CALCOLO LOCALE · OFFLINE</span>
+          <span>+ − × ÷ · POTENZE · RADICI</span>
+        </div>
+      </section>
+
+      <aside class="history-panel" aria-labelledby="history-title">
+        <div class="panel-top">
+          <div>
+            <h2 id="history-title">Cronologia <span id="history-count" class="history-count">0</span></h2>
+            <p>Ritrova e riutilizza i tuoi calcoli.</p>
+          </div>
+          <button type="button" class="clear-history" id="clear-history" disabled aria-label="Svuota cronologia" title="Svuota cronologia">✕</button>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="history-empty" id="history-empty">
+            <div class="history-empty-icon" aria-hidden="true">↶</div>
+            <strong>Ancora nessun calcolo</strong>
+            <span>Le operazioni completate compariranno qui.</span>
+          </div>
+        </div>
+        <div class="panel-bottom">
+          <div class="panel-bottom-row"><span>PRECISIONE</span><strong>40 cifre significative</strong></div>
+          <div class="panel-bottom-row"><span>PRIVACY</span><strong>Solo su questo dispositivo</strong></div>
+          <p>Le divisioni periodiche e le radici non esatte sono segnalate con ≈.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span>NOVA CALCULATOR <span aria-hidden="true">·</span> WEB EDITION</span>
+      <div class="footer-actions">
+        <button type="button" id="install-button" class="install-button" hidden>↓ Installa app</button>
+        <span id="offline-state" aria-live="polite">Disponibile anche offline dopo il primo caricamento</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
