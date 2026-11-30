@@ -14,6 +14,8 @@ const installButton = $('install-button');
 const offlineState = $('offline-state');
 const angleToggle = $('angle-toggle');
 const memoryValue = $('memory-value');
+const scientificToggle = $('scientific-toggle');
+const historyToggle = $('history-toggle');
 const varChips = $('var-chips');
 const STATE_KEY = 'nova.calculator.state.v1';
 const MAX_VARIABLES = 30;
@@ -52,6 +54,20 @@ function saveHistory() {
   try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); }
   catch { setStatus('Cronologia temporanea: il browser non consente il salvataggio.', 'error'); }
 }
+
+function bindExpander(toggle, panel, labels) {
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    if (labels) {
+      toggle.firstChild.textContent = labels[open ? 1 : 0] + ' ';
+      toggle.setAttribute('aria-label', open ? 'Nascondi cronologia' : 'Mostra cronologia');
+    }
+  });
+}
+bindExpander(scientificToggle, $('scientific-panel'));
+bindExpander(historyToggle, $('history-body'), ['MOSTRA', 'NASCONDI']);
 
 function loadState() {
   const fresh = { angle: 'deg', memory: null, ans: null, vars: {} };
