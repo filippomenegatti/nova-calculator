@@ -50,37 +50,39 @@
         </div>
 
         <div class="scientific-bar">
-          <span>FUNZIONI SCIENTIFICHE</span>
+          <button type="button" class="expand-toggle" id="scientific-toggle" aria-expanded="false" aria-controls="scientific-panel">FUNZIONI SCIENTIFICHE <span class="chevron" aria-hidden="true">▾</span></button>
           <button type="button" class="angle-toggle" id="angle-toggle" aria-live="polite" title="Cambia unità degli angoli">DEG</button>
-          <span class="scientific-hint">Esponenti frazionari · n! fino a 3249 · radice indice ≤ 100</span>
         </div>
-        <div class="sci-pad" aria-label="Funzioni scientifiche">
-          <button type="button" class="key key-sci" data-insert="sin(" aria-label="Seno">sin</button>
-          <button type="button" class="key key-sci" data-insert="cos(" aria-label="Coseno">cos</button>
-          <button type="button" class="key key-sci" data-insert="tan(" aria-label="Tangente">tan</button>
-          <button type="button" class="key key-sci" data-insert="ln(" aria-label="Logaritmo naturale">ln</button>
-          <button type="button" class="key key-sci" data-insert="log(" aria-label="Logaritmo in base 10">log</button>
-          <button type="button" class="key key-sci" data-insert="exp(" aria-label="Esponenziale e alla x">eˣ</button>
-          <button type="button" class="key key-sci" data-insert="abs(" aria-label="Valore assoluto">|x|</button>
-          <button type="button" class="key key-sci" data-insert="root(" aria-label="Radice n-esima: root(x, n)">ⁿ√</button>
-          <button type="button" class="key key-sci" data-insert="," aria-label="Virgola, separa gli argomenti">,</button>
-          <button type="button" class="key key-sci" data-insert="^" aria-label="Potenza">xʸ</button>
-          <button type="button" class="key key-sci" data-insert="pi" aria-label="Pi greco">π</button>
-          <button type="button" class="key key-sci" data-insert="e" aria-label="Numero di Nepero">e</button>
-          <button type="button" class="key key-sci" data-insert="!" aria-label="Fattoriale">n!</button>
-          <button type="button" class="key key-sci" data-insert="%" aria-label="Percentuale">%</button>
-          <button type="button" class="key key-sci" data-insert=" mod " aria-label="Resto della divisione">mod</button>
-        </div>
-        <div class="memory-bar" aria-label="Memoria e variabili">
-          <div class="memory-keys">
-            <button type="button" class="memory-key" data-action="memory-clear" aria-label="Azzera memoria">MC</button>
-            <button type="button" class="memory-key" data-action="memory-recall" aria-label="Richiama memoria">MR</button>
-            <button type="button" class="memory-key" data-action="memory-add" aria-label="Somma il risultato alla memoria">M+</button>
-            <button type="button" class="memory-key" data-action="memory-subtract" aria-label="Sottrai il risultato dalla memoria">M−</button>
-            <span id="memory-value" class="memory-value" title="Valore in memoria"></span>
+        <div id="scientific-panel" hidden>
+          <p class="scientific-hint">Esponenti frazionari · n! fino a 3249 · radice indice ≤ 100</p>
+          <div class="sci-pad" aria-label="Funzioni scientifiche">
+            <button type="button" class="key key-sci" data-insert="sin(" aria-label="Seno">sin</button>
+            <button type="button" class="key key-sci" data-insert="cos(" aria-label="Coseno">cos</button>
+            <button type="button" class="key key-sci" data-insert="tan(" aria-label="Tangente">tan</button>
+            <button type="button" class="key key-sci" data-insert="ln(" aria-label="Logaritmo naturale">ln</button>
+            <button type="button" class="key key-sci" data-insert="log(" aria-label="Logaritmo in base 10">log</button>
+            <button type="button" class="key key-sci" data-insert="exp(" aria-label="Esponenziale e alla x">eˣ</button>
+            <button type="button" class="key key-sci" data-insert="abs(" aria-label="Valore assoluto">|x|</button>
+            <button type="button" class="key key-sci" data-insert="root(" aria-label="Radice n-esima: root(x, n)">ⁿ√</button>
+            <button type="button" class="key key-sci" data-insert="," aria-label="Virgola, separa gli argomenti">,</button>
+            <button type="button" class="key key-sci" data-insert="^" aria-label="Potenza">xʸ</button>
+            <button type="button" class="key key-sci" data-insert="pi" aria-label="Pi greco">π</button>
+            <button type="button" class="key key-sci" data-insert="e" aria-label="Numero di Nepero">e</button>
+            <button type="button" class="key key-sci" data-insert="!" aria-label="Fattoriale">n!</button>
+            <button type="button" class="key key-sci" data-insert="%" aria-label="Percentuale">%</button>
+            <button type="button" class="key key-sci" data-insert=" mod " aria-label="Resto della divisione">mod</button>
           </div>
-          <div class="var-chips" id="var-chips" aria-label="Ans e variabili"></div>
-          <p class="memory-hint">Definisci una variabile con <code>x = 5 * 2</code> · <code>Ans</code> è l’ultimo risultato.</p>
+          <div class="memory-bar" aria-label="Memoria e variabili">
+            <div class="memory-keys">
+              <button type="button" class="memory-key" data-action="memory-clear" aria-label="Azzera memoria">MC</button>
+              <button type="button" class="memory-key" data-action="memory-recall" aria-label="Richiama memoria">MR</button>
+              <button type="button" class="memory-key" data-action="memory-add" aria-label="Somma il risultato alla memoria">M+</button>
+              <button type="button" class="memory-key" data-action="memory-subtract" aria-label="Sottrai il risultato dalla memoria">M−</button>
+              <span id="memory-value" class="memory-value" title="Valore in memoria"></span>
+            </div>
+            <div class="var-chips" id="var-chips" aria-label="Ans e variabili"></div>
+            <p class="memory-hint">Definisci una variabile con <code>x = 5 * 2</code> · <code>Ans</code> è l’ultimo risultato.</p>
+          </div>
         </div>
         <div class="keypad" aria-label="Tastierino della calcolatrice">
           <button type="button" class="key key-utility" data-action="clear" aria-label="Cancella tutto">AC</button>
@@ -125,8 +127,12 @@
             <h2 id="history-title">Cronologia <span id="history-count" class="history-count">0</span></h2>
             <p>Ritrova e riutilizza i tuoi calcoli.</p>
           </div>
+          <div class="panel-actions">
+          <button type="button" class="expand-toggle" id="history-toggle" aria-expanded="false" aria-controls="history-body" aria-label="Mostra cronologia">MOSTRA <span class="chevron" aria-hidden="true">▾</span></button>
           <button type="button" class="clear-history" id="clear-history" disabled aria-label="Svuota cronologia" title="Svuota cronologia">✕</button>
+          </div>
         </div>
+        <div id="history-body" hidden>
         <div class="history-list" id="history-list">
           <div class="history-empty" id="history-empty">
             <div class="history-empty-icon" aria-hidden="true">↶</div>
@@ -138,6 +144,7 @@
           <div class="panel-bottom-row"><span>PRECISIONE</span><strong>40 cifre significative</strong></div>
           <div class="panel-bottom-row"><span>PRIVACY</span><strong>Solo su questo dispositivo</strong></div>
           <p>Le divisioni periodiche e le radici non esatte sono segnalate con ≈.</p>
+        </div>
         </div>
       </aside>
     </main>
